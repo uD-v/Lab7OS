@@ -1,0 +1,12 @@
+# Контрольний сценарій T2. Спершу запустити B і C, потім A:
+#   client --id B < b.txt ; client --id C < c.txt ; client --id A < a.txt
+probe tA
+start 20000 20000
+add I1 Темна тема
+wait PHASE VOTING 60
+vote I1
+vote I3
+wait RESULT_READY 60
+results
+vote I2
+quit

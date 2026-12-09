@@ -1,0 +1,10 @@
+probe tC
+wait PHASE IDEAS 60
+add I4 Офлайн-режим
+wait PHASE VOTING 60
+vote I3
+vote I4
+# повторний голос -> DUPLICATE
+vote I3
+wait RESULT_READY 60
+results

@@ -6,6 +6,7 @@
 // Код завершення 0 — усе добре, 1 — перевірка не пройшла.
 #include <chrono>
 #include <cstdio>
+#include <optional>
 #include <string>
 #include <thread>
 #include <vector>
@@ -28,7 +29,8 @@ int main(int argc, char** argv) {
     }
     const bool kill_mode = (argc >= 3 && std::string(argv[2]) == "--kill");
 
-    HelperLink link([](const std::string& op, const std::string& res) {
+    HelperLink link;
+    link.set_logger([](const std::string& op, const std::string& res) {
         std::fprintf(stderr, "  [link] %-6s %s\n", op.c_str(), res.c_str());
     });
 
@@ -55,12 +57,11 @@ int main(int argc, char** argv) {
         {"B", {"I2", "I3", "I4"}},
         {"C", {"I3", "I4"}},
     };
-    TallyResult res;
-    check(link.tally(ballots, res), "tally() відповів");
-    std::printf("ranking=%s total=%d top3=%s\n", res.ranking.c_str(), res.total_votes, res.top3.c_str());
-    check(res.ranking == "I3=3,I4=2,I1=1,I2=1", "T2: рейтинг I3=3,I4=2,I1=1,I2=1");
-    check(res.total_votes == 7, "T2: 7 голосів");
-    check(res.top3 == "I3,I4,I1", "T2: топ-3 I3,I4,I1");
+    std::optional<std::string> res = link.tally(ballots);
+    check(res.has_value(), "tally() відповів");
+    std::printf("tally=%s\n", res ? res->c_str() : "(nullopt)");
+    // Формат: <рейтинг>;<усього голосів>
+    check(res && *res == "I3=3,I4=2,I1=1,I2=1;7", "T2: рейтинг I3=3,I4=2,I1=1,I2=1 і 7 голосів");
 
     if (kill_mode) {
         // T6: вбиваємо помічника посеред роботи
@@ -79,4 +80,4 @@ int main(int argc, char** argv) {
     link.stop();
     std::printf(g_fail == 0 ? "ALL OK\n" : "FAILED: %d\n", g_fail);
     return g_fail == 0 ? 0 : 1;
-}
+}   

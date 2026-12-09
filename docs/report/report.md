@@ -167,7 +167,7 @@ tests/tools/run_t7.sh ./build-rel/bin/server ./build-rel/bin/loadtest 50707 3
 
 Команди консольного клієнта: `start <ideas_ms> <vote_ms>`, `add <id> <текст>`, `vote <id>`, `list`, `results`, `probe <token>`, `raw <рядок протоколу>`, `quit`. Зупинка сервера — Ctrl+C або `kill -TERM`. Журнали й `ranking.csv` створюються в каталозі, з якого запущено сервер.
 
-> На 9 грудня в `main` збираються `server`, `tally`, `loadtest`, `helper_demo`. `client_core`, `client_cli` і `gui` ще не підключені до кореневого `CMakeLists.txt` і чекають на бібліотеку `ib_common` від Фронт-1 — прибрати цей абзац після виправлення.
+Повна збірка (CMake, Release, GCC 13 + Qt 6.4) дає `server`, `tally`, `client`, `ideaboard_gui`, `loadtest`, `helper_demo`, `qt_check` без жодного попередження. Без Qt 6 GUI просто пропускається, решта збирається.
 
 ## 7. Ключові фрагменти коду
 
@@ -287,18 +287,20 @@ gate.allow_quit();
 | T6 Помічник | після `kill` TallyService — швидкий `HELPER_ERROR`, LIST працює, немає зомбі | `HELPER_ERROR` за < 1 мс; журнал: «helper killed by signal 15»; LIST — OK; процесу немає | 6/6 |
 | T7 Навантаження | S+E = 50·N для N = 1, 5, 10 | 50/0, 250/0, 500/0 у кожному з 3 повторів (розділ 9) | 9/9 |
 
-**PID компонентів (T1, вивід `ps`).**
+**PID компонентів (T1 із трьома GUI-клієнтами, вивід `ps`).**
 
 ```
-    PID    PPID STAT     ELAPSED COMMAND
-     12       9 Sl         00:00 build-rel/bin/server --port 50707
-     13      12 S          00:00 build-rel/bin/tally
-     16       9 S          00:00 python3 tests/tools/check.py _agent --port 50707 --id A
-     18       9 S          00:00 python3 tests/tools/check.py _agent --port 50707 --id B
-     20       9 S          00:00 python3 tests/tools/check.py _agent --port 50707 --id C
+  PID  PPID STAT COMMAND
+ 1808     1 Sl   server
+ 1810  1808 S    tally
+ 1814     1 Sl   ideaboard_gui      # клієнт A
+ 1822     1 Sl   ideaboard_gui      # клієнт B
+ 1830     1 Sl   ideaboard_gui      # клієнт C
 ```
 
-*На демонстрації клієнтами будуть три екземпляри `ideaboard_gui`; скриншот додати сюди.*
+**Контрольний сценарій T2 у трьох GUI-клієнтах.** Після закриття голосування всі три вікна показують рейтинг I3=3, I4=2, I1=1, I2=1 і підсвічують топ-3; у журналі вікна C — `ERR;DUPLICATE` на повторний голос за I3, у вікні A — `ERR;BAD_STATE` на голос після CLOSED. Той самий сценарій пройшов і з трьома консольними клієнтами (`client_cli/scenarios/a.txt`, `b.txt`, `c.txt`).
+
+![Три GUI-клієнти після контрольного сценарію T2](img/gui_t2.png)
 
 **Вміст `ranking.csv` після T2** (пише TallyService):
 
@@ -362,13 +364,14 @@ top3,I3 I4 I1
 | Федоляк Л. (FedoliakLA) | Бекенд-2 | `tally/`: TallyService, атомарний `ranking.csv`; `server/helper_link.cpp`: pipe, fork, dup2, exec, потік-читач, waitpid; `helper_demo` |
 | Сидор Л. | Фронт-1 | `client_core/` (мережеве ядро + Qt-адаптер), `client_cli/` із сценаріями A, B, C |
 | Самох А. (Nastasiia) | Фронт-2 | `gui/`: GUI-клієнт на Qt 6 Widgets, відлік фази, список ідей, голосування, рейтинг |
-| Гапак Н. (nazarhapak) | Тестування | `loadtest/` (T7), `tests/` (сценарії T1–T7, автоматична перевірка, скрипти вимірювань і журналів), прогони T1–T7, звіт |
+| Гапак Н. (nazarhapak) | Тестування | `loadtest/` (T7), `tests/` (сценарії T1–T7, автоматична перевірка, скрипти вимірювань і журналів), прогони T1–T7, інтеграційна збірка клієнтів (`common/io.h`, `ib_common`), звіт |
 
 **Використання ШІ.**
 
 | Учасник | Інструмент | Мета | Як перевіряли |
 | --- | --- | --- | --- |
 | Гапак Н. | Claude (Anthropic) | каркас `loadtest`, скрипти T1–T7, чернетка звіту | збірка з `-Wall -Wextra` без попереджень; скрипти перевірено на заглушці, потім на справжньому сервері; очікувані результати звірено з методичкою; код прочитано й пояснено самостійно |
+| Гапак Н. | Claude (Anthropic) | `common/io.h`, клієнтська частина `common/protocol.h` (Response, Event, ErrorCode, розбір RES/EVT), `common/CMakeLists.txt` (`ib_common`), підключення `client_core`, `client_cli`, `gui` до збірки — бракувало, щоб зібралися клієнти | збірка без попереджень; T2 пройдено трьома `client` і трьома `ideaboard_gui`; `qt_check` підтвердив, що слоти Qt виконуються в UI-потоці. *Фронт-1 має переглянути ці файли і вміти їх пояснити* |
 | *уточнити* | Claude (Anthropic) | коміти автора «Claude» у `main`: інтеграція tally у збірку, фікс зомбі T6 у HelperLink, перенесення GUI у `gui/`, README | *заповнити тому, хто це робив* |
 | *інші учасники* |  | *якщо використовували — дописати рядок* |  |
 
@@ -376,6 +379,6 @@ top3,I3 I4 I1
 
 **Що зробити перед здачею:**
 
-- [ ] Фронт-1: додати `common/io.h` і ціль `ib_common`, підключити `client_core`, `client_cli`, `gui` у кореневий `CMakeLists.txt`
+- [ ] Фронт-1: переглянути `common/io.h` і клієнтську частину `common/protocol.h`, які дописано для збірки клієнтів
 - [ ] Усі: перевірити свій підрозділ у розділах 7 і 10, дописати ПІБ і групу
-- [ ] Тестування: повторити T7 на машині для демонстрації, додати скриншот трьох GUI-клієнтів до T1 і T2
+- [ ] Тестування: повторити T7 на машині для демонстрації

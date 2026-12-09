@@ -44,6 +44,20 @@ public:
         std::fprintf(stderr, "[%s] %s\n", role_.c_str(), line.c_str());  // дубль у консоль
     }
 
+    // Те саме, що log(), але без дубля в stderr: клієнт сам друкує RES/EVT
+    // у консоль, і повтор кожного рядка заважав би інтерактивній роботі.
+    void write(const std::string& client_id, const std::string& req_or_evt,
+               const std::string& op, const std::string& result) {
+        std::string line = now_iso() + "," + std::to_string(pid_) + "," + role_ + "," +
+                           csv(client_id) + "," + csv(req_or_evt) + "," + csv(op) + "," +
+                           csv(result);
+        std::lock_guard<std::mutex> lk(mu_);
+        if (f_) {
+            std::fprintf(f_, "%s\n", line.c_str());
+            std::fflush(f_);
+        }
+    }
+
 private:
     static std::string csv(const std::string& s) {
         if (s.find_first_of(",\"") == std::string::npos) return s;
@@ -74,3 +88,8 @@ private:
     std::string role_;
     pid_t pid_ = 0;
 };
+
+// Клієнтський код звертається до журналу як ib::Journal.
+namespace ib {
+using ::Journal;
+}

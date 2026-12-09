@@ -1,0 +1,6 @@
+  PID  PPID STAT COMMAND
+ 1808     1 Sl   server
+ 1810  1808 S    tally
+ 1814     1 Sl   ideaboard_gui
+ 1822     1 Sl   ideaboard_gui
+ 1830     1 Sl   ideaboard_gui

@@ -24,3 +24,16 @@ target_compile_options(server PRIVATE -Wall -Wextra)
 target_link_libraries(server PRIVATE Threads::Threads)
 add_subdirectory(loadtest)
 add_subdirectory(tally)
+
+# --- Клієнти (Фронт-1, Фронт-2) ---
+add_subdirectory(common)        # ib_common: спільні заголовки
+add_subdirectory(client_core)   # ib_client_core (+ ib_qt_client, якщо є Qt 6)
+add_subdirectory(client_cli)    # консольний клієнт build/bin/client
+
+# GUI збирається лише за наявності Qt 6 (sudo apt install qt6-base-dev).
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(Qt6_FOUND)
+  add_subdirectory(gui)         # build/bin/ideaboard_gui
+else()
+  message(STATUS "Qt6 Widgets not found: GUI is not built")
+endif()

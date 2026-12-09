@@ -44,6 +44,9 @@ cmake --build build -j
 | `tally` | TallyService — помічник, сервер запускає його сам; має лежати поруч із `server` |
 | `loadtest` | тестовий клієнт для навантажувального досліду T7 |
 | `helper_demo` | самоперевірка зв'язку з `tally` без сервера |
+| `client` | консольний клієнт (Фронт-1) |
+| `ideaboard_gui` | GUI-клієнт на Qt 6 (Фронт-2), лише якщо встановлено Qt 6 |
+| `qt_check` | перевірка Qt-адаптера клієнта без вікон |
 
 Для вимірювань T7 потрібна окрема збірка Release:
 
@@ -80,10 +83,8 @@ ps -o pid,ppid,comm -C server,tally
 
 ### Консольний клієнт і GUI
 
-> ⚠️ Зараз вони ще **не збираються**: у репозиторії бракує бібліотеки `common/` від Фронт-1
-> (`io.h`, `Response`, `Event`, `ErrorCode`, ціль `ib_common`). Після того як її запушать,
-> у кореневий `CMakeLists.txt` треба додати `add_subdirectory(client_core)`,
-> `add_subdirectory(client_cli)` і `add_subdirectory(gui)`. Після цього вони працюватимуть так:
+Збираються разом з усім проєктом (`cmake --build build`). GUI потребує Qt 6
+(`sudo apt install qt6-base-dev`); без нього решта програм збирається, а GUI пропускається.
 
 ```bash
 ./build/bin/client --port 50707 --id A          # консольний клієнт
@@ -93,7 +94,7 @@ ps -o pid,ppid,comm -C server,tally
 Команди консольного клієнта: `start <ideas_ms> <vote_ms>`, `add <id> <текст>`, `vote <id>`,
 `list`, `results`, `probe <token>`, `raw <рядок протоколу>`, `quit`, `help`.
 
-### Уже зараз: вручну через `nc`
+### Без клієнта: вручну через `nc`
 
 Протокол текстовий, тож клієнтом може бути `nc`. Для трьох клієнтів відкрийте три термінали
 і в кожному виконайте:

@@ -1,0 +1,31 @@
+===== T1 — 2026-12-09T12:38:28 =====
+[PASS] HELLO від A (процес 16)
+        очікувано: OK;<server_pid>;IDLE;0
+        фактично:  OK;12;IDLE;0
+[PASS] HELLO від B (процес 18)
+        очікувано: OK;<server_pid>;IDLE;0
+        фактично:  OK;12;IDLE;0
+[PASS] HELLO від C (процес 20)
+        очікувано: OK;<server_pid>;IDLE;0
+        фактично:  OK;12;IDLE;0
+[PASS] PROBE від A: токен повернувся
+        очікувано: OK;t1-A-8603
+        фактично:  OK;t1-A-8603
+[PASS] PROBE від B: токен повернувся
+        очікувано: OK;t1-B-2252
+        фактично:  OK;t1-B-2252
+[PASS] PROBE від C: токен повернувся
+        очікувано: OK;t1-C-8563
+        фактично:  OK;t1-C-8563
+Процеси (ps):
+    PID    PPID STAT     ELAPSED COMMAND
+     12       9 Sl         00:00 /tmp/m/build-rel/bin/server --port 50707
+     13      12 S          00:00 /tmp/m/build-rel/bin/tally
+     16       9 S          00:00 /usr/bin/python3 /tmp/m/tests/tools/check.py _agent --port 50707 --id A
+     18       9 S          00:00 /usr/bin/python3 /tmp/m/tests/tools/check.py _agent --port 50707 --id B
+     20       9 S          00:00 /usr/bin/python3 /tmp/m/tests/tools/check.py _agent --port 50707 --id C
+[PASS] Одночасно живі процеси: сервер + помічник + 3 клієнти
+        очікувано: >= 5 різних PID
+        фактично:  5 PID: [12, 13, 16, 18, 20]
+(сервер завершився після SIGTERM, код 0)
+----- підсумок T1: PASS 7, FAIL 0

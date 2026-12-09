@@ -25,4 +25,11 @@
 - PID B до kill: ___, PID B після перепідключення: ___
 - Рядок журналу сервера про EOF: (вставити) — `python3 tests/tools/merge_journals.py --client B`
 
-**Висновок:** PASS / FAIL — ___
+**Висновок:** PASS (див. «Прогін 9 грудня 2026» нижче)
+
+## Прогін 9 грудня 2026 (гілка main)
+
+**Результат:** PASS, 6/6 (`results/2026-12-09/T5_20261209_123905.txt`).
+- B використав 3 голоси, `kill -9` процесу B → у журналі `server,B,-,DISCONNECT,EOF` (12:39:05.058).
+- A: PROBE і LIST — OK. Через 36 мс B знову під'єднався: `HELLO` → `OK;58;VOTING;14951`.
+- B `VOTE I4` → `ERR;CONFLICT`, `VOTE I1` → `ERR;DUPLICATE` — ліміт і голоси збережено.

@@ -1,0 +1,59 @@
+[server] 2026-12-09T12:38:40.532,34,server,-,HELPER,START,pid=35
+[server] 2026-12-09T12:38:40.533,34,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:38:40.533,34,server,-,-,START,server pid=34 helper pid=35
+[server] 2026-12-09T12:38:40.533,34,server,-,-,LISTEN,127.0.0.1:50707
+[server] 2026-12-09T12:38:40.618,34,server,-,-,CONNECT,fd=7
+[server] 2026-12-09T12:38:40.618,34,server,A,1,HELLO,RES;1;OK;34;IDLE;0
+[server] 2026-12-09T12:38:40.638,34,server,-,-,CONNECT,fd=8
+[server] 2026-12-09T12:38:40.638,34,server,B,1,HELLO,RES;1;OK;34;IDLE;0
+[server] 2026-12-09T12:38:40.657,34,server,-,-,CONNECT,fd=9
+[server] 2026-12-09T12:38:40.657,34,server,C,1,HELLO,RES;1;OK;34;IDLE;0
+[server] 2026-12-09T12:38:40.657,34,server,-,EVT,PHASE,EVT;PHASE;IDEAS;6000
+[server] 2026-12-09T12:38:40.657,34,server,A,2,START,RES;2;OK
+[server] 2026-12-09T12:38:40.703,34,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:38:40.703,34,server,C,2,PROBE,RES;2;OK;t3-c-1
+[server] 2026-12-09T12:38:40.703,34,server,-,HELPER,IDEA,I1
+[server] 2026-12-09T12:38:40.703,34,server,-,EVT,IDEA,EVT;IDEA;I1;A;Ідея A
+[server] 2026-12-09T12:38:40.703,34,server,A,3,ADD,RES;3;OK
+[server] 2026-12-09T12:38:40.703,34,server,-,HELPER,IDEA,I2
+[server] 2026-12-09T12:38:40.703,34,server,-,EVT,IDEA,EVT;IDEA;I2;B;Ідея B
+[server] 2026-12-09T12:38:40.703,34,server,B,2,ADD,RES;2;OK
+[server] 2026-12-09T12:38:40.703,34,server,C,3,LIST,"RES;3;OK;IDEAS;5953;I1|A|Ідея A,I2|B|Ідея B"
+[server] 2026-12-09T12:38:40.704,34,server,-,HELPER,IDEA,I4
+[server] 2026-12-09T12:38:40.704,34,server,-,EVT,IDEA,EVT;IDEA;I4;B;Ще ідея B
+[server] 2026-12-09T12:38:40.704,34,server,B,3,ADD,RES;3;OK
+[server] 2026-12-09T12:38:40.704,34,server,-,HELPER,IDEA,I3
+[server] 2026-12-09T12:38:40.704,34,server,-,EVT,IDEA,EVT;IDEA;I3;A;Ще ідея A
+[server] 2026-12-09T12:38:40.704,34,server,A,4,ADD,RES;4;OK
+[server] 2026-12-09T12:38:40.747,34,server,B,4,ADD,RES;4;ERR;DUPLICATE
+[server] 2026-12-09T12:38:40.747,34,server,-,HELPER,IDEA,I5
+[server] 2026-12-09T12:38:40.747,34,server,-,EVT,IDEA,EVT;IDEA;I5;A;Гонка A
+[server] 2026-12-09T12:38:40.747,34,server,A,5,ADD,RES;5;OK
+[server] 2026-12-09T12:38:40.747,34,server,C,4,LIST,"RES;4;OK;IDEAS;5909;I1|A|Ідея A,I2|B|Ідея B,I4|B|Ще ідея B,I3|A|Ще ідея A,I5|A|Гонка A"
+[server] 2026-12-09T12:38:46.663,34,server,-,EVT,PHASE,EVT;PHASE;VOTING;5994
+[server] 2026-12-09T12:38:46.666,34,server,B,5,VOTE,RES;5;OK;1/3
+[server] 2026-12-09T12:38:46.666,34,server,A,6,VOTE,RES;6;OK;1/3
+[server] 2026-12-09T12:38:46.666,34,server,C,5,LIST,"RES;5;OK;VOTING;5990;I1|A|Ідея A,I2|B|Ідея B,I4|B|Ще ідея B,I3|A|Ще ідея A,I5|A|Гонка A"
+[server] 2026-12-09T12:38:46.667,34,server,B,6,VOTE,RES;6;OK;2/3
+[server] 2026-12-09T12:38:46.667,34,server,A,7,VOTE,RES;7;OK;2/3
+[server] 2026-12-09T12:38:46.667,34,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:38:46.667,34,server,C,6,PROBE,RES;6;OK;t3-c-2
+[server] 2026-12-09T12:38:46.668,34,server,A,8,VOTE,RES;8;OK;3/3
+[server] 2026-12-09T12:38:46.668,34,server,B,7,VOTE,RES;7;OK;3/3
+[server] 2026-12-09T12:38:52.658,34,server,-,EVT,PHASE,EVT;PHASE;CLOSED;0
+[server] 2026-12-09T12:38:52.659,34,server,-,-,TALLY,send 2 ballots
+[server] 2026-12-09T12:38:52.661,34,server,-,HELPER,TALLY,"RANK;I1=2,I2=2,I3=1,I4=1,I5=0;6"
+[server] 2026-12-09T12:38:52.661,34,server,-,-,TALLY,"OK I1=2,I2=2,I3=1,I4=1,I5=0;I1,I2,I3 total=6"
+[server] 2026-12-09T12:38:52.661,34,server,-,EVT,RESULT_READY,EVT;RESULT_READY
+[server] 2026-12-09T12:38:52.662,34,server,C,7,VOTE,RES;7;ERR;BAD_STATE
+[server] 2026-12-09T12:38:52.664,34,server,A,9,RESULTS,"RES;9;OK;I1=2,I2=2,I3=1,I4=1,I5=0;I1,I2,I3"
+[server] 2026-12-09T12:38:52.664,34,server,A,10,QUIT,RES;10;OK
+[server] 2026-12-09T12:38:52.664,34,server,A,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:38:52.682,34,server,B,8,QUIT,RES;8;OK
+[server] 2026-12-09T12:38:52.682,34,server,B,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:38:52.698,34,server,C,8,QUIT,RES;8;OK
+[server] 2026-12-09T12:38:52.698,34,server,C,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:38:52.714,34,server,-,-,STOP,all client threads joined
+[server] 2026-12-09T12:38:52.715,34,server,-,HELPER,READ,EOF from helper
+[server] 2026-12-09T12:38:52.715,34,server,-,HELPER,STOP,helper exit code 0
+[server] 2026-12-09T12:38:52.715,34,server,-,-,EXIT,clean shutdown

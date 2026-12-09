@@ -44,6 +44,9 @@ cmake --build build -j
 | `tally` | TallyService — помічник, сервер запускає його сам; має лежати поруч із `server` |
 | `loadtest` | тестовий клієнт для навантажувального досліду T7 |
 | `helper_demo` | самоперевірка зв'язку з `tally` без сервера |
+| `client` | консольний клієнт |
+| `ideaboard_gui` | GUI-клієнт (лише якщо встановлено Qt 6) |
+| `qt_check` | перевірка Qt-адаптера клієнта без вікон |
 
 Для вимірювань T7 потрібна окрема збірка Release:
 
@@ -73,27 +76,42 @@ ps -o pid,ppid,comm -C server,tally
 (у журналі має бути `helper exit code 0`).
 
 Файли результатів з'являються в **поточному каталозі**, з якого запущено сервер:
-- `logs/journal_server_<pid>.csv`, `logs/journal_tally_<pid>.csv` — журнали операцій;
+- `logs/journal_server_<pid>.csv`, `logs/journal_tally_<pid>.csv` — журнали операцій
+  (клієнти пишуть `logs/journal_client_<pid>.csv` у своєму поточному каталозі);
 - `ranking.csv` — рейтинг після закриття голосування.
 
 ## 4. Підключення клієнтів
 
 ### Консольний клієнт і GUI
 
-> ⚠️ Зараз вони ще **не збираються**: у репозиторії бракує бібліотеки `common/` від Фронт-1
-> (`io.h`, `Response`, `Event`, `ErrorCode`, ціль `ib_common`). Після того як її запушать,
-> у кореневий `CMakeLists.txt` треба додати `add_subdirectory(client_core)`,
-> `add_subdirectory(client_cli)` і `add_subdirectory(gui)`. Після цього вони працюватимуть так:
+Кожен клієнт — в окремому терміналі (ID: `A`, `B` або `C`; сеанс починає лише `A`):
 
 ```bash
-./build/bin/client --port 50707 --id A          # консольний клієнт
-./build/bin/ideaboard_gui --port 50707 --id B   # GUI (Qt 6)
+./build/bin/ideaboard_gui --port 50707 --id A   # GUI (Qt 6)
+./build/bin/client --port 50707 --id B          # консольний клієнт
+./build/bin/client --port 50707 --id C
 ```
 
 Команди консольного клієнта: `start <ideas_ms> <vote_ms>`, `add <id> <текст>`, `vote <id>`,
-`list`, `results`, `probe <token>`, `raw <рядок протоколу>`, `quit`, `help`.
+`list`, `results`, `probe <token>`, `raw <рядок протоколу>`,
+`wait <тип події> [поле] [секунди]`, `quit`, `help`.
+Події (`EVT ...`) друкуються одразу, навіть поки клієнт чекає відповідь.
 
-### Уже зараз: вручну через `nc`
+Контрольний сценарій T2 можна прогнати готовими сценаріями Фронт-1 (спершу B і C, потім A):
+
+```bash
+./build/bin/client --port 50707 --id B < client_cli/scenarios/b.txt &
+./build/bin/client --port 50707 --id C < client_cli/scenarios/c.txt &
+./build/bin/client --port 50707 --id A < client_cli/scenarios/a.txt
+```
+
+Очікуваний результат у A: `RESULTS` → `I3=3,I4=2,I1=1,I2=1;I3,I4,I1`.
+Перевірка Qt-адаптера без вікон: `./build/bin/qt_check --port 50707 --id C`
+(має надрукувати `slots in main thread: yes`).
+
+GUI збирається, лише якщо встановлено `qt6-base-dev`; без Qt решта проєкту збирається як звичайно.
+
+### Без клієнта: вручну через `nc`
 
 Протокол текстовий, тож клієнтом може бути `nc`. Для трьох клієнтів відкрийте три термінали
 і в кожному виконайте:

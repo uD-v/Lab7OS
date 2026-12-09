@@ -25,4 +25,11 @@
 - PID tally: ___, час відповіді на PROBE після kill: ___ мс
 - Рядки журналу: (вставити)
 
-**Висновок:** PASS / FAIL — ___
+**Висновок:** PASS (див. «Прогін 9 грудня 2026» нижче)
+
+## Прогін 9 грудня 2026 (гілка main)
+
+**Результат:** PASS, 6/6 (`results/2026-12-09/T6_20261209_123905.txt`).
+- `kill` TallyService (SIGTERM) → PROBE `ERR;HELPER_ERROR` за < 1 мс (EOF/EPIPE, а не тайм-аут).
+- Журнал: `READ,EOF from helper`, `STOP,helper killed by signal 15`.
+- B `LIST` → OK; помічник прибраний через `waitpid`, зомбі немає; сервер завершився з кодом 0.

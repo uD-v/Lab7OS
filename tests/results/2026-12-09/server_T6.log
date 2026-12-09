@@ -1,0 +1,24 @@
+[server] 2026-12-09T12:39:05.114,68,server,-,HELPER,START,pid=69
+[server] 2026-12-09T12:39:05.114,68,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:39:05.114,68,server,-,-,START,server pid=68 helper pid=69
+[server] 2026-12-09T12:39:05.114,68,server,-,-,LISTEN,127.0.0.1:50707
+[server] 2026-12-09T12:39:05.193,68,server,-,-,CONNECT,fd=7
+[server] 2026-12-09T12:39:05.193,68,server,A,1,HELLO,RES;1;OK;68;IDLE;0
+[server] 2026-12-09T12:39:05.214,68,server,-,-,CONNECT,fd=8
+[server] 2026-12-09T12:39:05.214,68,server,B,1,HELLO,RES;1;OK;68;IDLE;0
+[server] 2026-12-09T12:39:05.215,68,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:39:05.215,68,server,A,2,PROBE,RES;2;OK;t6-before
+[server] 2026-12-09T12:39:05.216,68,server,-,HELPER,WRITE,write failed: Broken pipe
+[server] 2026-12-09T12:39:05.216,68,server,-,HELPER,PROBE,failed
+[server] 2026-12-09T12:39:05.216,68,server,A,3,PROBE,RES;3;ERR;HELPER_ERROR
+[server] 2026-12-09T12:39:05.216,68,server,-,HELPER,READ,EOF from helper
+[server] 2026-12-09T12:39:05.216,68,server,-,HELPER,STOP,helper killed by signal 15
+[server] 2026-12-09T12:39:05.216,68,server,B,2,LIST,RES;2;OK;IDLE;0;
+[server] 2026-12-09T12:39:05.217,68,server,-,HELPER,PROBE,failed
+[server] 2026-12-09T12:39:05.217,68,server,A,4,PROBE,RES;4;ERR;HELPER_ERROR
+[server] 2026-12-09T12:39:05.218,68,server,A,5,QUIT,RES;5;OK
+[server] 2026-12-09T12:39:05.218,68,server,A,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:39:05.221,68,server,B,3,QUIT,RES;3;OK
+[server] 2026-12-09T12:39:05.221,68,server,B,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:39:05.229,68,server,-,-,STOP,all client threads joined
+[server] 2026-12-09T12:39:05.229,68,server,-,-,EXIT,clean shutdown

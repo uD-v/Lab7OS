@@ -1,0 +1,78 @@
+===== T4 — 2026-12-09T12:38:52 =====
+[PASS] Нове з'єднання: LIST до HELLO
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+[PASS] HELLO з уже зайнятим ID A
+        очікувано: ERR;DUPLICATE
+        фактично:  ERR;DUPLICATE
+[PASS] Невідома команда FOO
+        очікувано: ERR;UNKNOWN_OP
+        фактично:  ERR;UNKNOWN_OP
+[PASS] client_id у REQ не збігається з прив'язаним
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] START від B
+        очікувано: ERR;CONFLICT
+        фактично:  ERR;CONFLICT
+[PASS] START з фазою 100 мс (поза 5000…60000)
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] START з нечисловим аргументом
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] VOTE у фазі IDLE
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+[PASS] A: START (коректний)
+        очікувано: OK
+        фактично:  OK
+[PASS] Повторний START
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+[PASS] A: ADD I1
+        очікувано: OK
+        фактично:  OK
+[PASS] B: ADD I1 (повторний ID)
+        очікувано: ERR;DUPLICATE
+        фактично:  ERR;DUPLICATE
+[PASS] ADD з текстом 81 символ
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] ADD з текстом рівно 80 символів
+        очікувано: OK
+        фактично:  OK
+[PASS] ADD з комою в тексті
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] ADD з ID X1 (не формат I<1..99>)
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] ADD з ID I100
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] ADD без тексту
+        очікувано: ERR;BAD_REQUEST
+        фактично:  ERR;BAD_REQUEST
+[PASS] VOTE у фазі IDEAS
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+[PASS] RESULTS до CLOSED
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+[PASS] ADD у фазі VOTING
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+[PASS] VOTE за неіснуючу I42
+        очікувано: ERR;NOT_FOUND
+        фактично:  ERR;NOT_FOUND
+[PASS] Після всіх помилок: C PROBE
+        очікувано: OK;t4-alive
+        фактично:  OK;t4-alive
+[PASS] Після всіх помилок: B LIST
+        очікувано: OK;VOTING;…
+        фактично:  OK;VOTING;5995;I1|A|Нормальна ідея,I3|A|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+[PASS] Після всіх помилок: A VOTE I1
+        очікувано: OK;1/3
+        фактично:  OK;1/3
+(сервер завершився після SIGTERM, код 0)
+----- підсумок T4: PASS 25, FAIL 0

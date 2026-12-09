@@ -1,0 +1,42 @@
+[server] 2026-12-09T12:38:58.939,58,server,-,HELPER,START,pid=59
+[server] 2026-12-09T12:38:58.940,58,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:38:58.940,58,server,-,-,START,server pid=58 helper pid=59
+[server] 2026-12-09T12:38:58.940,58,server,-,-,LISTEN,127.0.0.1:50707
+[server] 2026-12-09T12:38:59.025,58,server,-,-,CONNECT,fd=7
+[server] 2026-12-09T12:38:59.025,58,server,A,1,HELLO,RES;1;OK;58;IDLE;0
+[server] 2026-12-09T12:38:59.046,58,server,-,-,CONNECT,fd=8
+[server] 2026-12-09T12:38:59.046,58,server,B,1,HELLO,RES;1;OK;58;IDLE;0
+[server] 2026-12-09T12:38:59.046,58,server,-,EVT,PHASE,EVT;PHASE;IDEAS;6000
+[server] 2026-12-09T12:38:59.046,58,server,A,2,START,RES;2;OK
+[server] 2026-12-09T12:38:59.088,58,server,-,HELPER,IDEA,I1
+[server] 2026-12-09T12:38:59.088,58,server,-,EVT,IDEA,EVT;IDEA;I1;A;Ідея 1
+[server] 2026-12-09T12:38:59.088,58,server,A,3,ADD,RES;3;OK
+[server] 2026-12-09T12:38:59.089,58,server,-,HELPER,IDEA,I2
+[server] 2026-12-09T12:38:59.089,58,server,-,EVT,IDEA,EVT;IDEA;I2;A;Ідея 2
+[server] 2026-12-09T12:38:59.089,58,server,A,4,ADD,RES;4;OK
+[server] 2026-12-09T12:38:59.089,58,server,-,HELPER,IDEA,I3
+[server] 2026-12-09T12:38:59.089,58,server,-,EVT,IDEA,EVT;IDEA;I3;A;Ідея 3
+[server] 2026-12-09T12:38:59.089,58,server,A,5,ADD,RES;5;OK
+[server] 2026-12-09T12:38:59.089,58,server,-,HELPER,IDEA,I4
+[server] 2026-12-09T12:38:59.089,58,server,-,EVT,IDEA,EVT;IDEA;I4;A;Ідея 4
+[server] 2026-12-09T12:38:59.089,58,server,A,6,ADD,RES;6;OK
+[server] 2026-12-09T12:39:05.052,58,server,-,EVT,PHASE,EVT;PHASE;VOTING;14994
+[server] 2026-12-09T12:39:05.054,58,server,B,2,VOTE,RES;2;OK;1/3
+[server] 2026-12-09T12:39:05.054,58,server,B,3,VOTE,RES;3;OK;2/3
+[server] 2026-12-09T12:39:05.054,58,server,B,4,VOTE,RES;4;OK;3/3
+[server] 2026-12-09T12:39:05.058,58,server,B,-,DISCONNECT,EOF
+[server] 2026-12-09T12:39:05.058,58,server,-,HELPER,PROBE,ok
+[server] 2026-12-09T12:39:05.058,58,server,A,7,PROBE,RES;7;OK;t5-a
+[server] 2026-12-09T12:39:05.059,58,server,A,8,LIST,"RES;8;OK;VOTING;14987;I1|A|Ідея 1,I2|A|Ідея 2,I3|A|Ідея 3,I4|A|Ідея 4"
+[server] 2026-12-09T12:39:05.094,58,server,-,-,CONNECT,fd=8
+[server] 2026-12-09T12:39:05.094,58,server,B,1,HELLO,RES;1;OK;58;VOTING;14951
+[server] 2026-12-09T12:39:05.095,58,server,B,2,VOTE,RES;2;ERR;CONFLICT
+[server] 2026-12-09T12:39:05.095,58,server,B,3,VOTE,RES;3;ERR;DUPLICATE
+[server] 2026-12-09T12:39:05.095,58,server,B,4,QUIT,RES;4;OK
+[server] 2026-12-09T12:39:05.095,58,server,B,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:39:05.104,58,server,A,9,QUIT,RES;9;OK
+[server] 2026-12-09T12:39:05.104,58,server,A,-,DISCONNECT,QUIT
+[server] 2026-12-09T12:39:05.111,58,server,-,-,STOP,all client threads joined
+[server] 2026-12-09T12:39:05.112,58,server,-,HELPER,READ,EOF from helper
+[server] 2026-12-09T12:39:05.112,58,server,-,HELPER,STOP,helper exit code 0
+[server] 2026-12-09T12:39:05.112,58,server,-,-,EXIT,clean shutdown

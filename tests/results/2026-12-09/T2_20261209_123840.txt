@@ -1,0 +1,103 @@
+===== T2 — 2026-12-09T12:38:28 =====
+[PASS] A: START
+        очікувано: OK
+        фактично:  OK
+[PASS] A отримав EVT;PHASE;IDEAS
+        очікувано: EVT;PHASE;IDEAS;<ms>
+        фактично:  EVT;PHASE;IDEAS;6000
+[PASS] B отримав EVT;PHASE;IDEAS
+        очікувано: EVT;PHASE;IDEAS;<ms>
+        фактично:  EVT;PHASE;IDEAS;6000
+[PASS] C отримав EVT;PHASE;IDEAS
+        очікувано: EVT;PHASE;IDEAS;<ms>
+        фактично:  EVT;PHASE;IDEAS;6000
+[PASS] A: ADD I1
+        очікувано: OK
+        фактично:  OK
+[PASS] B: ADD I2
+        очікувано: OK
+        фактично:  OK
+[PASS] B: ADD I3
+        очікувано: OK
+        фактично:  OK
+[PASS] C: ADD I4
+        очікувано: OK
+        фактично:  OK
+[PASS] C отримав подію про ідею A
+        очікувано: EVT;IDEA;I1;A;Темна тема
+        фактично:  EVT;IDEA;I1;A;Темна тема
+[PASS] C: LIST містить I1..I4
+        очікувано: OK;IDEAS;<ms>;I1|A|…,I2|B|…,I3|B|…,I4|C|…
+        фактично:  OK;IDEAS;5953;I1|A|Темна тема,I2|B|Нічний режим,I3|B|Пошук ідей,I4|C|Експорт у CSV
+[PASS] A отримав EVT;PHASE;VOTING
+        очікувано: EVT;PHASE;VOTING;<ms>
+        фактично:  EVT;PHASE;VOTING;5994
+[PASS] B отримав EVT;PHASE;VOTING
+        очікувано: EVT;PHASE;VOTING;<ms>
+        фактично:  EVT;PHASE;VOTING;5994
+[PASS] C отримав EVT;PHASE;VOTING
+        очікувано: EVT;PHASE;VOTING;<ms>
+        фактично:  EVT;PHASE;VOTING;5994
+[PASS] A: VOTE I1
+        очікувано: OK;1/3
+        фактично:  OK;1/3
+[PASS] A: VOTE I3
+        очікувано: OK;2/3
+        фактично:  OK;2/3
+[PASS] B: VOTE I2
+        очікувано: OK;1/3
+        фактично:  OK;1/3
+[PASS] B: VOTE I3
+        очікувано: OK;2/3
+        фактично:  OK;2/3
+[PASS] B: VOTE I4
+        очікувано: OK;3/3
+        фактично:  OK;3/3
+[PASS] C: VOTE I3
+        очікувано: OK;1/3
+        фактично:  OK;1/3
+[PASS] C: VOTE I4
+        очікувано: OK;2/3
+        фактично:  OK;2/3
+[PASS] C: повторний VOTE I3
+        очікувано: ERR;DUPLICATE
+        фактично:  ERR;DUPLICATE
+[PASS] A отримав EVT;PHASE;CLOSED
+        очікувано: EVT;PHASE;CLOSED…
+        фактично:  EVT;PHASE;CLOSED;0
+[PASS] A отримав EVT;RESULT_READY
+        очікувано: EVT;RESULT_READY
+        фактично:  EVT;RESULT_READY
+[PASS] RESULTS: рейтинг
+        очікувано: {'I3': 3, 'I4': 2, 'I1': 1, 'I2': 1}
+        фактично:  {'I3': 3, 'I4': 2, 'I1': 1, 'I2': 1}
+[PASS] RESULTS: порядок і топ-3
+        очікувано: OK;I3=3,I4=2,I1=1,I2=1;I3,I4,I1
+        фактично:  OK;I3=3,I4=2,I1=1,I2=1;I3,I4,I1
+[PASS] Усього голосів
+        очікувано: 7
+        фактично:  7
+[PASS] A: VOTE після CLOSED
+        очікувано: ERR;BAD_STATE
+        фактично:  ERR;BAD_STATE
+Вміст /tmp/m/ranking.csv:
+rank,idea_id,author,votes
+1,I3,B,3
+2,I4,C,2
+3,I1,A,1
+4,I2,B,1
+total_votes,7
+top3,I3 I4 I1
+
+[PASS] ranking.csv містить усі 4 ідеї
+        очікувано: I1..I4
+        фактично:  rank,idea_id,author,votes
+1,I3,B,3
+2,I4,C,2
+3,I1,A,1
+4,I2,B,1
+total_votes,7
+top3,I3 I4 I1
+
+(сервер завершився після SIGTERM, код 0)
+----- підсумок T2: PASS 28, FAIL 0

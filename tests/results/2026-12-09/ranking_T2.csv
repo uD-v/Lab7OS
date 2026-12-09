@@ -1,0 +1,7 @@
+rank,idea_id,author,votes
+1,I3,B,3
+2,I4,C,2
+3,I1,A,1
+4,I2,B,1
+total_votes,7
+top3,I3 I4 I1

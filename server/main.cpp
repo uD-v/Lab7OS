@@ -64,6 +64,7 @@ int main(int argc, char** argv) {
     sigaction(SIGTERM, &sa, nullptr);
 
     Journal journal;
+    journal.set_echo(true);  // кожен рядок журналу — також у консоль сервера
     if (!journal.open("server")) {
         std::perror("journal");
         return 1;

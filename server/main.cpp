@@ -70,6 +70,10 @@ int main(int argc, char** argv) {
     }
 
     HelperLink helper;
+    // Повідомлення HelperLink (PID помічника, тайм-аути, код завершення) — у журнал сервера.
+    helper.set_logger([&journal](const std::string& op, const std::string& result) {
+        journal.log("-", "HELPER", op, result);
+    });
     if (!helper.start(helper_path)) {
         journal.log("-", "-", "HELPER_START", "failed: " + helper_path);
         return 1;

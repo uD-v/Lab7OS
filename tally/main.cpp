@@ -16,6 +16,7 @@
 //   printf 'PROBE;x\nIDEA;I1;A\nBALLOT;A;I1\nTALLY\nEND\n' | ./tally
 
 #include <algorithm>
+#include <chrono>
 #include <cerrno>
 #include <csignal>
 #include <cstdio>
@@ -65,13 +66,20 @@ int parse_idea_number(const std::string& id) {
     return (n >= 1 && n <= 99) ? n : -1;
 }
 
+// Той самий формат, що й у журналі сервера (місцевий час із мілісекундами),
+// інакше tests/tools/merge_journals.py неправильно впорядкує записи різних процесів.
 std::string now_iso() {
-    std::time_t t = std::time(nullptr);
-    std::tm tm_utc{};
-    gmtime_r(&t, &tm_utc);
+    using namespace std::chrono;
+    auto now = system_clock::now();
+    std::time_t t = system_clock::to_time_t(now);
+    long ms = static_cast<long>(duration_cast<milliseconds>(now.time_since_epoch()).count() % 1000);
+    std::tm tm{};
+    localtime_r(&t, &tm);
     char buf[32];
-    std::strftime(buf, sizeof buf, "%Y-%m-%dT%H:%M:%SZ", &tm_utc);
-    return buf;
+    std::strftime(buf, sizeof buf, "%Y-%m-%dT%H:%M:%S", &tm);
+    char out[40];
+    std::snprintf(out, sizeof out, "%s.%03ld", buf, ms);
+    return out;
 }
 
 // Поле CSV у лапках (у результаті можуть бути коми: "I3=3,I4=2").
@@ -379,6 +387,9 @@ int main(int argc, char** argv) {
 
     // Якщо сервер помре, запис у stdout дасть EPIPE, а не вб'є процес сигналом.
     signal(SIGPIPE, SIG_IGN);
+    // Ctrl+C у терміналі надсилає SIGINT усій групі процесів, разом із помічником.
+    // Завершенням помічника керує сервер (END або EOF на stdin), тому SIGINT ігноруємо.
+    signal(SIGINT, SIG_IGN);
 
     Journal journal;
     journal.open(log_dir);

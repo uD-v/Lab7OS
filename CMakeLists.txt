@@ -1,19 +1,25 @@
-# GUI-клієнт IdeaBoard (Фронт-2). Qt використовується ЛИШЕ для інтерфейсу;
-# уся мережа — через ib_qt_client (обгортка Фронт-1 над POSIX-сокетами).
-#
-# У кореневому CMakeLists.txt мають бути рядки (порядок важливий):
-#   add_subdirectory(client_core)   # створює ib_qt_client
-#   add_subdirectory(gui)
+cmake_minimum_required(VERSION 3.16)
+project(ideaboard CXX)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Debug)
+endif()
+
 find_package(Threads REQUIRED)
 
-set(CMAKE_AUTOMOC ON)   # потрібен для Q_OBJECT у main_window.h
-
-add_executable(ideaboard_gui
-  main.cpp
-  main_window.h
-  main_window.cpp
+# --- BoardServer (Бекенд-1) ---
+# ТИМЧАСОВО: helper_link_stub.cpp — заглушка без IPC.
+# Коли Бекенд-2 додасть server/helper_link.cpp, замінити тут stub на нього
+# і додати add_executable(tally ...) для TallyService.
+add_executable(server
+  server/main.cpp
+  server/server.cpp
+  server/board.cpp
+  server/helper_link_stub.cpp
 )
-target_compile_options(ideaboard_gui PRIVATE -Wall -Wextra)
-target_link_libraries(ideaboard_gui PRIVATE ib_qt_client Qt6::Widgets Threads::Threads)
+target_include_directories(server PRIVATE common server)
+target_compile_options(server PRIVATE -Wall -Wextra)
+target_link_libraries(server PRIVATE Threads::Threads)
+add_subdirectory(loadtest)

@@ -10,14 +10,13 @@ endif()
 find_package(Threads REQUIRED)
 
 # --- BoardServer (Бекенд-1) ---
-# ТИМЧАСОВО: helper_link_stub.cpp — заглушка без IPC.
 # Коли Бекенд-2 додасть server/helper_link.cpp, замінити тут stub на нього
 # і додати add_executable(tally ...) для TallyService.
 add_executable(server
   server/main.cpp
   server/server.cpp
   server/board.cpp
-  server/helper_link_stub.cpp
+  server/helper_link.cpp
 )
 target_include_directories(server PRIVATE common server)
 target_compile_options(server PRIVATE -Wall -Wextra)

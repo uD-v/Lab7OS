@@ -20,11 +20,11 @@
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 
 # 2. T1–T6 автоматично (сервер перезапускається перед кожним тестом)
-python3 tests/tools/check.py --server-cmd "./build/server/server" --port 50707 \
+python3 tests/tools/check.py --server-cmd "./build/bin/server" --port 50707 \
         --ranking ./ranking.csv all
 
 # 3. T7
-tests/tools/run_t7.sh "./build/server/server" ./build/loadtest/loadtest 50707 3
+tests/tools/run_t7.sh "./build/bin/server" ./build/bin/loadtest 50707 3
 
 # 4. Об'єднаний журнал для звіту
 python3 tests/tools/merge_journals.py logs

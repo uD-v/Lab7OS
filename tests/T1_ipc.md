@@ -3,7 +3,7 @@
 **Що доводимо:** застосунок справді використовує **два** механізми IPC (TCP loopback і два анонімні pipe) і одночасно працюють щонайменше **5 процесів**.
 
 ## Передумови
-- Сервер запущено: `./build/server/server --port 50707`, він сам запускає TallyService.
+- Сервер запущено: `./build/bin/server --port 50707`, він сам запускає TallyService.
 - Фаза IDLE (сервер щойно стартував).
 
 ## Кроки
@@ -16,7 +16,7 @@
 | 5 | Показати pipe помічника: `ls -l /proc/<pid tally>/fd` (0 і 1 → `pipe:[…]`) і сокети сервера: `ls -l /proc/<pid server>/fd`, `ss -tnp \| grep 50707` | тестувальник |
 | 6 | У журналах знайти шлях PROBE: клієнт → сервер → tally → сервер → клієнт | тестувальник |
 
-Автоматично: `python3 tests/tools/check.py --server-cmd "./build/server/server" t1`
+Автоматично: `python3 tests/tools/check.py --server-cmd "./build/bin/server" t1`
 
 ## Очікуваний результат
 | Перевірка | Очікувано | Фактично |

@@ -13,14 +13,14 @@
 
 ## Запуск
 ```bash
-tests/tools/run_t7.sh "./build/server/server" ./build/loadtest/loadtest 50707 3
+tests/tools/run_t7.sh "./build/bin/server" ./build/bin/loadtest 50707 3
 ```
 Результати: `tests/t7/results.csv`, `tests/t7/rtt_N*_rep*.csv`, `tests/t7/environment.txt`, `tests/t7/table19.md`.
 
 Один прогін вручну:
 ```bash
-./build/server/server --port 50707 &   # запам'ятати PID: $!
-./build/loadtest/loadtest --port 50707 --clients 5 --count 50 --server-pid <PID>
+./build/bin/server --port 50707 &   # запам'ятати PID: $!
+./build/bin/loadtest --port 50707 --clients 5 --count 50 --server-pid <PID>
 ```
 
 ## Таблиця 19 (заповнити з table19.md)

@@ -3,13 +3,13 @@
 # перезапускається, щоб стан був однаковий (порада методички).
 #
 # Використання (з кореня репозиторію, після Release-збірки):
-#   tests/tools/run_t7.sh "./build/server/server" ./build/loadtest/loadtest [порт] [повторів]
+#   tests/tools/run_t7.sh "./build/bin/server" ./build/bin/loadtest [порт] [повторів]
 #
 # Результат: tests/t7/results.csv (усі прогони), tests/t7/rtt_N<n>_rep<k>.csv,
 #            tests/t7/environment.txt, tests/t7/table19.md (медіани).
 set -u
 
-SERVER_CMD=${1:?"вкажіть команду запуску сервера, напр. ./build/server/server"}
+SERVER_CMD=${1:?"вкажіть команду запуску сервера, напр. ./build/bin/server"}
 LOADTEST=${2:?"вкажіть шлях до loadtest"}
 PORT=${3:-50707}
 REPEATS=${4:-3}

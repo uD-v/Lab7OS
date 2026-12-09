@@ -88,6 +88,7 @@ struct HelperLink::Impl {
     void clear_slot();
     void mark_dead();
     void reader_loop();
+    void reap(bool saw_eof);
 };
 
 // ======================= запуск =======================
@@ -337,6 +338,7 @@ void HelperLink::Impl::mark_dead() {
 void HelperLink::Impl::reader_loop() {
     std::string buf;  // pipe — потік байтів: накопичуємо й ріжемо по '\n'
     char tmp[512];
+    bool saw_eof = false;
     for (;;) {
         ssize_t n = read(reply_fd, tmp, sizeof tmp);
         if (n == -1) {
@@ -347,6 +349,7 @@ void HelperLink::Impl::reader_loop() {
         }
         if (n == 0) {  // EOF: усі копії кінця запису закрито -> помічник завершився
             log("READ", "EOF from helper");
+            saw_eof = true;
             break;
         }
         buf.append(tmp, static_cast<std::size_t>(n));
@@ -368,6 +371,34 @@ void HelperLink::Impl::reader_loop() {
         }
     }
     mark_dead();  // alive_ = false і розбудити всіх, хто чекає
+    reap(saw_eof);
+}
+
+// Забрати статус завершеного помічника (waitpid), щоб він не лишався зомбі
+// до кінця роботи сервера (T6). Викликає лише потік-читач, рівно один раз.
+// EOF на reply-pipe означає, що помічник закрив stdout, тобто завершується.
+// Якщо читач вийшов з іншої причини (помилка read, завеликий кадр), протокол
+// уже зламаний — добиваємо помічника, інакше waitpid чекав би вічно.
+void HelperLink::Impl::reap(bool saw_eof) {
+    pid_t p = pid_.load();
+    if (p <= 0) return;
+    if (!saw_eof) kill(p, SIGKILL);
+    int status = 0;
+    pid_t r;
+    do {
+        r = waitpid(p, &status, 0);
+    } while (r == -1 && errno == EINTR);
+
+    if (r == -1) {
+        int e = errno;
+        log("STOP", std::string("waitpid failed: ") + std::strerror(e));
+    } else if (WIFEXITED(status)) {
+        log("STOP", "helper exit code " + std::to_string(WEXITSTATUS(status)));
+    } else if (WIFSIGNALED(status)) {
+        log("STOP", "helper killed by signal " + std::to_string(WTERMSIG(status)));
+    } else {
+        log("STOP", "helper ended, status " + std::to_string(status));
+    }
 }
 
 // ======================= зупинка =======================
@@ -399,29 +430,12 @@ void HelperLink::Impl::stop_locked() {
         }
     }
 
-    // Спершу join читача (він дочитує pipe до EOF), і лише потім waitpid:
-    // так дитина не заблокується на повному pipe, поки ми чекаємо її завершення.
+    // join читача: він дочитує pipe до EOF і сам забирає статус помічника (waitpid).
+    // Тому після join помічник гарантовано прибраний і зомбі не лишається.
     if (reader.joinable()) reader.join();
     if (reply_fd != -1) {
         close(reply_fd);
         reply_fd = -1;
-    }
-
-    int status = 0;
-    pid_t r;
-    do {
-        r = waitpid(pid_.load(), &status, 0);
-    } while (r == -1 && errno == EINTR);
-
-    if (r == -1) {
-        int e = errno;
-        log("STOP", std::string("waitpid failed: ") + std::strerror(e));
-    } else if (WIFEXITED(status)) {
-        log("STOP", "helper exit code " + std::to_string(WEXITSTATUS(status)));
-    } else if (WIFSIGNALED(status)) {
-        log("STOP", "helper killed by signal " + std::to_string(WTERMSIG(status)));
-    } else {
-        log("STOP", "helper ended, status " + std::to_string(status));
     }
     started = false;
     pid_ = -1;

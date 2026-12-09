@@ -22,3 +22,4 @@ add_executable(server
 target_include_directories(server PRIVATE common server)
 target_compile_options(server PRIVATE -Wall -Wextra)
 target_link_libraries(server PRIVATE Threads::Threads)
+add_subdirectory(loadtest)

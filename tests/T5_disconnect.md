@@ -19,7 +19,7 @@
 
 Чому `kill -9`, а не `kill`: SIGKILL не можна перехопити, тож клієнт точно не встигне надіслати `QUIT` — саме цей випадок і перевіряємо.
 
-Автоматично: `python3 tests/tools/check.py --server-cmd "./build/server/server" t5`
+Автоматично: `python3 tests/tools/check.py --server-cmd "./build/bin/server" t5`
 
 ## Докази (заповнити)
 - PID B до kill: ___, PID B після перепідключення: ___

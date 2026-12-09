@@ -27,7 +27,7 @@
 
 **Чому I1 вище за I2:** обидві мають по 1 голосу, а при рівності сортуємо за числом ID за зростанням.
 
-Автоматично: `python3 tests/tools/check.py --server-cmd "./build/server/server" --ranking ./ranking.csv t2`
+Автоматично: `python3 tests/tools/check.py --server-cmd "./build/bin/server" --ranking ./ranking.csv t2`
 
 ## Докази (заповнити)
 - Вміст `ranking.csv`: (вставити)

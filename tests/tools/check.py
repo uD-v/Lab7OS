@@ -12,7 +12,7 @@
   python3 tests/tools/check.py --port 50707 t1
 
   # скрипт сам перезапускає сервер перед кожним тестом (рекомендовано):
-  python3 tests/tools/check.py --server-cmd "./build/server/server" --port 50707 \
+  python3 tests/tools/check.py --server-cmd "./build/bin/server" --port 50707 \
           --ranking ./ranking.csv all
 
 Результати кожного тесту зберігаються в tests/results/<Tn>_<час>.txt — це докази для звіту.

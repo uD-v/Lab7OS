@@ -83,7 +83,7 @@ loadtest L1…L10 ─┘
 ## 10. Збирання і запуск — *Фронт-1*
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-./build/server/server --port 50707
+./build/bin/server --port 50707
 ./build/gui/ideaboard_gui      # або ./build/client_cli/client --port 50707 --id A
 ```
 

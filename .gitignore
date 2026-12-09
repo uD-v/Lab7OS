@@ -1,0 +1,9 @@
+build/
+build-*/
+logs/
+ranking.csv
+ranking.csv.tmp
+*.o
+.vscode/
+.idea/
+CMakeUserPresets.json

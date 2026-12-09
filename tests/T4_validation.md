@@ -33,7 +33,7 @@
 
 Додатково вручну (не в автотесті): рядок довший за 512 байтів, а також 21-ша ідея → `ERR;BUSY`.
 
-Автоматично: `python3 tests/tools/check.py --server-cmd "./build/server/server" t4`
+Автоматично: `python3 tests/tools/check.py --server-cmd "./build/bin/server" t4`
 
 ## Докази (заповнити)
 - Рядки журналу сервера з `ERR`: (вставити)
